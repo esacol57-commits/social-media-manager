@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Growth Media | Premium Social Media Management</title>
+    <style>
+        /* Modern Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            background-attachments: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 16px;
+            font-weight: 500;
+            margin-left: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 5px 10px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: #38bdf8;
+        }
+
+        /* View Section Controller */
+        .page-section {
+            display: none;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 10% 80px 10%;
+            text-align: center;
+        }
+
+        .page-section.active-view {
+            display: flex;
+        }
+
+        .content-wrap {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 20px;
+            color: #38bdf8;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        h1 span {
+            background: linear-gradient(45deg, #38bdf8, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            font-size: 20px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* Shared Card Grid Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px 20px;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .home-card {
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Pricing Card Design elements */
+        .price-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin: 15px 0;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #a855f7;
+            font-weight: bold;
+        }
+
+        /* Global Buttons styling */
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.5);
+        }
+
+        .pricing-action {
+            padding: 12px 24px;
+            font-size: 16px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(15, 23, 42, 0.4);
+            margin-top: auto;
+        }
+
+        /* Responsive Settings */
+        @media (max-width: 768px) {
+            h1 { font-size: 38px; }
+            .description { font-size: 16px; }
+            header { padding: 20px 5%; }
+            .nav-btn { margin-left: 15px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header>
+        <div class="logo" onclick="navigateTo('home')">Precision Growth Media</div>
+        <nav>
+            <button id="btn-home" class="nav-btn active" onclick="navigateTo('home')">Home</button>
+            <button id="btn-pricing" class="nav-btn" onclick="navigateTo('pricing')">Pricing</button>
+        </nav>
+    </header>
+
+    <!-- Page 1: Home View -->
+    <div id="view-home" class="page-section active-view">
+        <div class="content-wrap">
+            <span class="tagline">Data-Driven Social Strategy</span>
+            <h1>Scale Your Brand with <span>Precision Management</span></h1>
+            <p class="description">
+                We handle your entire social media presence. From high-retention video production to professional graphic design, we execute content strategies that turn casual viewers into loyal customers.
+            </p>
+
+            <div class="grid-layout">
+                <div class="card home-card">
+                    <h3>Video Editing</h3>
+                    <p>High-engagement formatting designed to capture immediate attention.</p>
+                </div>
+                <div class="card home-card">
+                    <h3>Graphic Design</h3>
+                    <p>Custom tailored posters and banners built for your brand identity.</p>
+                </div>
+                <div class="card home-card">
+                    <h3>Content Strategy</h3>
+                    <p>Consistent, scheduled delivery to maximize platform algorithms.</p>
+                </div>
+            </div>
+
+            <button class="cta-btn" onclick="navigateTo('pricing')">View Management Packages</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Pricing View -->
+    <div id="view-pricing" class="page-section">
+        <div class="content-wrap">
+            <span class="tagline">Flexible Plans</span>
+            <h1>Premium <span>Pricing Packages</span></h1>
+            <p class="description">Select the execution tier that best fits your current brand scale strategy.</p>
+
+            <div class="grid-layout">
+                <!-- Mini Pack -->
+                <div class="card">
+                    <div>
+                        <h3>Mini Pack</h3>
+                        <div class="price-value">13,000</div>
+                        <ul class="features-list">
+                            <li>1 Video / Week</li>
+                            <li>4 Videos / Month</li>
+                            <li>Custom Posters Included</li>
+                            <li>Custom Banners Included</li>
+                        </ul>
+                    </div>
+                    <button class="cta-btn pricing-action">Select Plan</button>
+                </div>
+
+                <!-- Medium Pack -->
+                <div class="card" style="border-color: rgba(56, 189, 248, 0.2); background: rgba(255, 255, 255, 0.05);">
+                    <div>
+                        <h3>Medium Pack</h3>
+                        <div class="price-value">20,000</div>
+                        <ul class="features-list">
+                            <li>2-3 Videos / Week</li>
+                            <li>9 Videos / Month</li>
+                            <li>Custom Posters Included</li>
+                            <li>Custom Banners Included</li>
+                        </ul>
+                    </div>
